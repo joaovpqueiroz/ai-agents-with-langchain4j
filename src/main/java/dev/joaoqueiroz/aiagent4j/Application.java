@@ -12,27 +12,26 @@ public class Application {
 
     public static void main(String[] args) {
         System.out.println("AI Agent 4J - Initializing...");
-        System.out.println(Configuration.getGreetings());
 
+        final String telegramToken = Configuration.getTelegramToken();
+        final String openAIKey = Configuration.getOpenAIKey();
 
         final OpenAiChatModel chat = OpenAiChatModel.builder()
-                .apiKey(Configuration.getOpenAIKey())
+                .apiKey(openAIKey)
                 .modelName(OpenAiChatModelName.GPT_4_1_MINI)
                 .temperature(0.2)
                 .build();
 
-        final String telegramToken = Configuration.getTelegramToken();
 
 
         final AIA4JBot bot = new AIA4JBot(new OkHttpTelegramClient(telegramToken), chat);
-
         TelegramBotsLongPollingApplication app = new TelegramBotsLongPollingApplication();
+
 
         try {
             app.registerBot(telegramToken, bot);
         } catch (final TelegramApiException e) {
             System.out.println("Error registering bot: " + e.getMessage());
-            e.printStackTrace();
         }
 
     }

@@ -36,15 +36,26 @@ public class AIA4JBot extends DefaultLongPollingUpdateConsumer {
         final long chatId = update.getMessage().getChatId();
 
 
-        System.out.printf("User Id(%s), User Name(%s), Message(%s)%n", userID, userName, message);
+        System.out.printf("[AOC_BOT] - INFO - User Id: %s%n", userID);
+        System.out.printf("[AOC_BOT] - INFO - User Name: %s%n", userName);
+        System.out.printf("[AOC_BOT] - INFO - Message: %s%n", message);
 
+
+        final String response = chat.chat(message);
+        sendMessage(chatId, response);
+
+    }
+
+    private void sendMessage(final long chatId, final String message) {
         try {
             client.execute(SendMessage.builder()
                     .chatId(chatId)
-                    .text(chat.chat(message))
+                    .text(message)
                     .build());
         } catch (TelegramApiException e) {
             throw new RuntimeException(e);
         }
     }
+
+
 }
