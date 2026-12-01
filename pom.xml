@@ -15,7 +15,6 @@
     </properties>
 
     <dependencies>
-
         <!-- Langchain4J       -->
         <dependency>
             <groupId>dev.langchain4j</groupId>
@@ -29,7 +28,19 @@
             <version>1.24.1</version>
         </dependency>
 
+        <!-- TELEGRAM BOT        -->
 
+        <dependency>
+            <groupId>org.telegram</groupId>
+            <artifactId>telegrambots-longpolling</artifactId>
+            <version>10.4.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.telegram</groupId>
+            <artifactId>telegrambots-client</artifactId>
+            <version>10.4.0</version>
+        </dependency>
     </dependencies>
 
 </project>
